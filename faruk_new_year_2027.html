@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24103f">
+<meta name="description" content="A New Year wish for everyone, with love from Faruk.">
+<title>Faruk's New Year Surprise 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100vh;color:#fff;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#75418e 0,#35164f 38%,#130e2b 75%,#09091b 100%);display:flex;align-items:center;justify-content:center;padding:22px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;z-index:1;width:min(100%,720px);padding:clamp(28px,6vw,58px) clamp(20px,6vw,54px);text-align:center;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);box-shadow:0 25px 90px #07031499,inset 0 1px #ffffff30;backdrop-filter:blur(9px)}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:#ffd9f5;font-size:12px}
+h1{font-family:Georgia,serif;font-weight:600;line-height:1.08;font-size:clamp(38px,9vw,76px);margin:22px 0 8px;text-shadow:0 0 25px #ff9be8a8}
+.year{font-size:clamp(64px,15vw,118px);font-weight:800;letter-spacing:.04em;line-height:1;color:#ffe4a8;text-shadow:0 0 12px #ffb8ec,0 0 42px #f07acb;margin:8px 0 24px}
+.heart{font-size:25px;filter:drop-shadow(0 0 10px #ff8cda)}
+.message{font-family:Georgia,serif;font-size:clamp(17px,3.8vw,21px);line-height:1.8;color:#fff0fa;max-width:570px;margin:0 auto}
+.highlight{display:block;color:#ffe3a2;font-weight:bold;margin-top:12px}
+.from{margin:27px 0 23px;color:#ffd8f4;font-size:16px;letter-spacing:.04em}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+button{border:0;border-radius:999px;padding:14px 21px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+.primary{color:#421c4b;background:linear-gradient(100deg,#ffe4a8,#ffb8e9);box-shadow:0 8px 26px #f78dd866}
+.secondary{color:#fff;background:#ffffff16;border:1px solid #ffffff50}
+#surprise{min-height:28px;margin-top:18px;color:#ffe4a8;font-family:Georgia,serif;font-size:18px}
+footer{margin-top:30px;color:#e8cce8a8;font-size:12px;letter-spacing:.12em}
+.sparkle{position:fixed;color:#fff2c9;opacity:.7;animation:twinkle 2.8s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.18;transform:scale(.7)}}
+@media(max-width:420px){body{padding:12px}.card{border-radius:24px}.kicker{letter-spacing:.18em}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="card">
+  <div class="kicker">A little surprise for everyone</div>
+  <div class="heart">♡ ✦ ♡</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <p class="message">
+    To everyone reading this: may the year ahead bring you
+    happiness, peace, good health, success, and beautiful memories.
+    May you always find reasons to smile and the courage to follow your dreams.
+    <span class="highlight">May all your dreams come true!</span>
+  </p>
+  <div class="from">With love &amp; best wishes,<br><strong>Faruk ❤️</strong></div>
+  <div class="actions">
+    <button class="primary" onclick="surprise()">Open your surprise ✨</button>
+    <button class="secondary" onclick="sharePage()">Share this wish ↗</button>
+  </div>
+  <div id="surprise" aria-live="polite"></div>
+  <footer>SPREAD LOVE • STAY HAPPY • WELCOME 2027</footer>
+</div>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let bits=[];
+function fit(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',fit);fit();
+function burst(){let x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55,h=Math.random()*360;for(let i=0;i<42;i++){let a=Math.PI*2*i/42,s=1+Math.random()*3;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,h})}}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(let i=bits.length-1;i>=0;i--){let p=bits[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/80);ctx.fillStyle=`hsl(${p.h},100%,78%)`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();if(p.life<=0)bits.splice(i,1)}ctx.globalAlpha=1;requestAnimationFrame(draw)}
+setInterval(burst,950);draw();
+function surprise(){document.getElementById('surprise').textContent='🎉 You deserve a year full of wonderful moments. Keep shining! 💜';burst();burst()}
+async function sharePage(){let data={title:"Faruk's New Year Surprise 2027",text:"A New Year wish for everyone — with love, Faruk ❤️",url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('Link copied! Paste it into WhatsApp.')}else{prompt('Copy this link:',location.href)}}catch(e){}}
+</script>
+</body>
+</html>
